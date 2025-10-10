@@ -52,6 +52,7 @@ jobs:
           rm -rf deploy
           mkdir -p deploy/app deploy/public
           rsync -a . deploy/app --delete \
+            --exclude '/deploy' \
             --exclude '/public' \
             --exclude '/node_modules' \
             --exclude '/.git' \
@@ -59,7 +60,8 @@ jobs:
             --exclude '/storage/logs' \
             --exclude '/storage/framework/cache/data' \
             --exclude '/vendor' \
-            --exclude '/.env'
+            --exclude '/.env' \
+            --exclude '/.capy'
           rsync -a vendor/ deploy/app/vendor/
           rsync -a public/ deploy/public/
 
