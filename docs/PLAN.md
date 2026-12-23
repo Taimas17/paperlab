@@ -97,4 +97,4 @@ Uniquement sur accord explicite.
 
 ## Idées pour plus tard
 
-- Personnalisation des sacs avec le logo du client.
+- Enregistrer avec la commande le sac composé et le fichier du logo (la maquette les montre, le site ne sait pas encore les recevoir). À arbitrer avant l'étape 6.

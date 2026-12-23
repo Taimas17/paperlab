@@ -1,6 +1,9 @@
 # Direction visuelle
 
-Maquette manipulable : [`maquettes/accueil.html`](maquettes/accueil.html). **À valider avant de dessiner les autres pages.**
+- **Proposition de référence, à ne pas modifier :** [`maquettes/accueil-v1-proposition.html`](maquettes/accueil-v1-proposition.html).
+- **Évolution en cours :** [`maquettes/accueil.html`](maquettes/accueil.html). Même identité, même idée, avec en plus le logo du client, les motifs, le prix en direct, le panier, le filtre par métier et « À propos ».
+
+**À valider avant de dessiner les autres pages.**
 
 ## L'idée
 
@@ -29,3 +32,4 @@ Chacune montre quelque chose : le sac se plie, l'encre se pose, la boîte s'ouvr
 - Le logo en SVG, PDF ou grand PNG, et les photos d'origine : la maquette utilise des extraits d'une capture d'écran, trop petits pour le site.
 - Les dimensions exactes de F1, F2 et F3 : elles étaient coupées sur la capture. Lues ainsi : 26,5 × 18 × 14, 36 × 30 × 14 et 34 × 30 × 13,5 cm.
 - Le reste du catalogue, les papiers et les encres réellement proposés.
+- Le tarif de l'impression : inclus dans 75, 100 et 150 F CFA, ou en plus ?
