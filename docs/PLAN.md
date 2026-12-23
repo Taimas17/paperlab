@@ -11,7 +11,7 @@
 
 | Étape | Contenu | État |
 |---|---|---|
-| 1 | Base de travail saine | À faire |
+| 1 | Base de travail saine | En cours : attend les fichiers du thème |
 | 2 | Sécurité | À faire |
 | 3 | Parcours d'achat réparé | À faire |
 | 4 | Direction visuelle | À faire |
@@ -22,11 +22,11 @@
 
 ## Étape 1 : Base de travail saine
 
-- [ ] Isoler la base de test : aujourd'hui, lancer les tests vide la base de travail (`phpunit.xml`).
-- [ ] Remettre les tests au vert (9 échecs sur 25 après compilation des assets).
-- [ ] Comparer puis supprimer la copie `paperLab/` et `routes/txt.php`.
+- [x] Isoler la base de test : lancer les tests vidait la base de travail (`phpunit.xml`).
+- [x] Remettre les tests au vert (9 échecs sur 25 au départ).
+- [x] Comparer puis supprimer la copie `paperLab/` et `routes/txt.php`.
 - [ ] Récupérer les fichiers du thème (`storage/assets`), absents du dépôt.
-- [ ] Remplacer le README par les instructions d'installation du projet.
+- [x] Remplacer le README par les instructions d'installation du projet.
 
 **Terminé quand :** le projet s'installe depuis zéro, s'affiche avec ses styles et tous les tests passent.
 
