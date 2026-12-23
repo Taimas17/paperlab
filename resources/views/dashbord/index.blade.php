@@ -32,7 +32,7 @@
                 </div>
                 <div class="media-body">
                   <h6 class="mb-4 card-title">Revenues</h6>
-                  <span class="fs-4 d-block font-weight-500 text-primary lh-12">F CFA {{ number_format($revenues, 2) }}</span>
+                  <span class="fs-4 d-block font-weight-500 text-primary lh-12">F CFA {{ number_format($revenues, 0, ',', ' ') }}</span>
                   <span class="fs-14px">Les frais de livraisons non inclus</span>
                 </div>
               </div>

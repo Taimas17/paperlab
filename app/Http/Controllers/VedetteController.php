@@ -37,7 +37,7 @@ class VedetteController extends Controller
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'nom' => 'required|string|max:255',
             'description' => 'required|string',
-            'prix' => 'required|numeric',
+            'prix' => 'required|integer|min:1',
         ]);
     
         // Initialiser un tableau pour stocker les chemins d'images
@@ -95,7 +95,7 @@ class VedetteController extends Controller
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048', // Validation de l'image
             'nom' => 'required|string|max:255', // Validation du nom
             'description' => 'required|string', // Validation de la description
-            'prix' => 'required|numeric', // Validation du prix
+            'prix' => 'required|integer|min:1', // Validation du prix
         ]);
         
         // Trouver le produit existant

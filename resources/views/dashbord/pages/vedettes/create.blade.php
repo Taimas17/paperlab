@@ -55,7 +55,7 @@
                                 <div class="col-md-9">
                                     <div class="mb-7">
                                         <label class="mb-4 fs-13px ls-1 fw-semibold text-uppercase" for="price">Prix</label>
-                                        <input type="number" placeholder="0.00 F CFA" class="form-control" id="price" name="prix" step="0.01" required>
+                                        <input type="number" placeholder="150" class="form-control" id="price" name="prix" step="1" min="1" required>
                                     </div>
                                 </div>
                             </div>

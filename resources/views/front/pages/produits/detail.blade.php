@@ -22,8 +22,8 @@
     <div class="col-xl-2 pe-xl-0 order-1 order-xl-0 mt-5 mt-xl-0">
         <div id="vertical-slider-thumb" class="slick-slider slick-slider-thumb ps-1 ms-n3 me-n4 mx-xl-0" data-slick-options="{&quot;arrows&quot;:false,&quot;asNavFor&quot;:&quot;#vertical-slider-slides&quot;,&quot;dots&quot;:false,&quot;focusOnSelect&quot;:true,&quot;responsive&quot;:[{&quot;breakpoint&quot;:1260,&quot;settings&quot;:{&quot;vertical&quot;:false}}],&quot;slidesToShow&quot;:4,&quot;vertical&quot;:true}">
             <img src="{{ asset('storage/' . trim(explode(',', $vedette->image)[0])) }}" data-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[0])) }}" class="cursor-pointer lazy-image mx-3 mx-xl-0 px-0 mb-xl-7" width="75" height="100" alt="Image Sac en Papier 1">
-            <img src="{{ asset('storage/' . trim(explode(',', $vedette->image)[1])) }}" data-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[1])) }}" class="cursor-pointer lazy-image mx-3 mx-xl-0 px-0 mb-xl-7" width="75" height="100" alt="Image Sac en Papier 2">
-            <img src="{{ asset('storage/' . trim(explode(',', $vedette->image)[2])) }}" data-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[2])) }}" class="cursor-pointer lazy-image mx-3 mx-xl-0 px-0 mb-xl-7" width="75" height="100" alt="Image Sac en Papier 3">
+            <img src="{{ asset('storage/' . trim(explode(',', $vedette->image)[1] ?? $vedette->image)) }}" data-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[1] ?? $vedette->image)) }}" class="cursor-pointer lazy-image mx-3 mx-xl-0 px-0 mb-xl-7" width="75" height="100" alt="Image Sac en Papier 2">
+            <img src="{{ asset('storage/' . trim(explode(',', $vedette->image)[2] ?? $vedette->image)) }}" data-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[2] ?? $vedette->image)) }}" class="cursor-pointer lazy-image mx-3 mx-xl-0 px-0 mb-xl-7" width="75" height="100" alt="Image Sac en Papier 3">
             <div class="position-relative cursor-pointer mx-3 mx-xl-0 px-0 mb-xl-7">
                 <img src="#" data-src="../assets/images/shop/product-gallery-08-154x205.jpg" class="w-100 lazy-image" alt="Image Sac en Papier 4" width="75" height="100">
                 <div class="card-img-overlay d-inline-flex flex-column align-items-center justify-content-center">
@@ -39,11 +39,11 @@
             <a href="{{ asset('storage/' . trim(explode(',', $vedette->image)[0])) }}" data-gallery="product-gallery" data-thumb-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[0])) }}">
                 <img src="{{ asset('storage/' . trim(explode(',', $vedette->image)[0])) }}" data-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[0])) }}" width="540" height="720" alt="Sac en Papier Image 1" class="h-auto lazy-image">
             </a>
-            <a href="{{ asset('storage/' . trim(explode(',', $vedette->image)[1])) }}" data-gallery="product-gallery" data-thumb-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[1])) }}">
-                <img src="{{ asset('storage/' . trim(explode(',', $vedette->image)[1])) }}" data-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[1])) }}" width="540" height="720" alt="Sac en Papier Image 2" class="h-auto lazy-image">
+            <a href="{{ asset('storage/' . trim(explode(',', $vedette->image)[1] ?? $vedette->image)) }}" data-gallery="product-gallery" data-thumb-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[1] ?? $vedette->image)) }}">
+                <img src="{{ asset('storage/' . trim(explode(',', $vedette->image)[1] ?? $vedette->image)) }}" data-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[1] ?? $vedette->image)) }}" width="540" height="720" alt="Sac en Papier Image 2" class="h-auto lazy-image">
             </a>
-            <a href="{{ asset('storage/' . trim(explode(',', $vedette->image)[2])) }}" data-gallery="product-gallery" data-thumb-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[2])) }}">
-                <img src="{{ asset('storage/' . trim(explode(',', $vedette->image)[2])) }}" data-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[2])) }}" width="540" height="720" alt="Sac en Papier Image 3" class="h-auto lazy-image">
+            <a href="{{ asset('storage/' . trim(explode(',', $vedette->image)[2] ?? $vedette->image)) }}" data-gallery="product-gallery" data-thumb-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[2] ?? $vedette->image)) }}">
+                <img src="{{ asset('storage/' . trim(explode(',', $vedette->image)[2] ?? $vedette->image)) }}" data-src="{{ asset('storage/' . trim(explode(',', $vedette->image)[2] ?? $vedette->image)) }}" width="540" height="720" alt="Sac en Papier Image 3" class="h-auto lazy-image">
             </a>
         </div>
     </div>

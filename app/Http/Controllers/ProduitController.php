@@ -39,7 +39,7 @@ class ProduitController extends Controller
             'nom' => 'required|string|max:255',
             'description' => 'required|string',
             'feature' => 'nullable|string',
-            'prix' => 'required|numeric',
+            'prix' => 'required|integer|min:1',
             'categorie_id' => 'required|exists:categories,id',
         ]);
     
@@ -77,7 +77,7 @@ class ProduitController extends Controller
      */
     public function show(string $id)
     {
-        $produit = Produit::find($id);
+        $produit = Produit::findOrFail($id);
         return view('front.pages.produits.details', compact('produit'));
     }
     
@@ -111,7 +111,7 @@ class ProduitController extends Controller
         'nom' => 'required|string|max:255', // Validation du nom
         'description' => 'required|string', // Validation de la description
         'feature' => 'nullable|string', // Validation des caractéristiques (optionnel)
-        'prix' => 'required|numeric', // Validation du prix
+        'prix' => 'required|integer|min:1', // Validation du prix
         'categorie_id' => 'required|exists:categories,id', // Validation de la catégorie
     ]);
     

@@ -19,7 +19,7 @@ class AdminController extends Controller
     {
         $commandesCount = Commande::count();
         $categoriesCount = Categorie::count();
-        $revenues = Commande::sum('amount');
+        $revenues = Commande::whereIn('status', ['confirmee', 'expediee', 'livree'])->sum('amount');
         $produitsCount = Produit::count();
         return view('dashbord/index', compact('commandesCount', 'produitsCount', 'revenues', 'categoriesCount'));
      }

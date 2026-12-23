@@ -17,25 +17,25 @@ class VedetteTableSeeder extends Seeder
         Vedette::create([
             'nom' => 'Sac en Papier Kraft Écologique',
             'description' => 'Sac robuste fabriqué à partir de papier kraft 100% recyclé. Idéal pour les boutiques bio et les magasins de produits naturels.',
-            'prix' => 1.50,
+            'prix' => 150,
             'image' => 'assets/images/1.jpg'
         ]);
         Vedette::create([
             'nom' => 'Sac en Papier Kraft Écologique',
             'description' => 'Sac robuste fabriqué à partir de papier kraft 100% recyclé. Idéal pour les boutiques bio et les magasins de produits naturels.',
-            'prix' => 1.50,
+            'prix' => 150,
             'image' => 'assets/images/2.jpg'
         ]);
         Vedette::create([
             'nom' => 'Sac en Papier Kraft Écologique',
             'description' => 'Sac robuste fabriqué à partir de papier kraft 100% recyclé. Idéal pour les boutiques bio et les magasins de produits naturels.',
-            'prix' => 1.50,
+            'prix' => 150,
             'image' => 'assets/images/3.jpg'
         ]);
         Vedette::create([
             'nom' => 'Sac en Papier Kraft Écologique',
             'description' => 'Sac robuste fabriqué à partir de papier kraft 100% recyclé. Idéal pour les boutiques bio et les magasins de produits naturels.',
-            'prix' => 1.50,
+            'prix' => 150,
             'image' => 'assets/images/3.jpg'
         ]);
     }
@@ -47,25 +47,25 @@ class VedetteTableSeeder extends Seeder
     Vedette::create([
         'nom' => 'Sac en Papier Kraft Écologique',
         'description' => 'Sac robuste fabriqué à partir de papier kraft 100% recyclé. Idéal pour les boutiques bio et les magasins de produits naturels.',
-        'prix' => 1.50,
+        'prix' => 150,
         'image' => 'assets/images/1X.jpg'
     ]);
     Vedette::create([
         'nom' => 'Sac en Papier Kraft Écologique',
         'description' => 'Sac robuste fabriqué à partir de papier kraft 100% recyclé. Idéal pour les boutiques bio et les magasins de produits naturels.',
-        'prix' => 1.50,
+        'prix' => 150,
         'image' => 'assets/images/2X.jpg'
     ]);
     Vedette::create([
         'nom' => 'Sac en Papier Kraft Écologique',
         'description' => 'Sac robuste fabriqué à partir de papier kraft 100% recyclé. Idéal pour les boutiques bio et les magasins de produits naturels.',
-        'prix' => 1.50,
+        'prix' => 150,
         'image' => 'assets/images/3X.jpg'
     ]);
     Vedette::create([
         'nom' => 'Sac en Papier Kraft Écologique',
         'description' => 'Sac robuste fabriqué à partir de papier kraft 100% recyclé. Idéal pour les boutiques bio et les magasins de produits naturels.',
-        'prix' => 1.50,
+        'prix' => 150,
         'image' => 'assets/images/4X.jpg'
     ]);
 }

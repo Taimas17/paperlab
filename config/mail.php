@@ -113,4 +113,7 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    // Adresse qui reçoit les nouvelles commandes. Vide : aucun e-mail.
+    'commandes' => env('MAIL_COMMANDES'),
+
 ];

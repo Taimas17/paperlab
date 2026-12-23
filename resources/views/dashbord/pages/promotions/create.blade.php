@@ -40,7 +40,7 @@
                         <!-- Champ Pourcentage -->
                         <div class="col-md-6 mb-4">
                             <label for="pourcentage" class="form-label">Pourcentage</label>
-                            <input type="number" class="form-control @error('purcent') is-invalid @enderror" id="pourcentage" name="purcent" value="{{ old('purcent') }}" step="0.01" required>
+                            <input type="number" class="form-control @error('purcent') is-invalid @enderror" id="pourcentage" name="purcent" value="{{ old('purcent') }}" step="1" min="1" required>
                             @error('purcent')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror

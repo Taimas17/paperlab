@@ -12,21 +12,22 @@
           <div class="row align-items-center">
             <div class="col-md-6 mb-lg-0 mb-6">
               <span class="d-inline-block">
-                <i class="far fa-calendar me-3"></i>Mer, 13 août 2020, 16h34</span>
+                <i class="far fa-calendar me-3"></i>{{ $commande->created_at->format('d/m/Y H:i') }}</span>
               <br>
               <small class="text-muted">ID de transaction :{{ $commande->transaction_id }}</small>
             </div>
             <div class="col-md-6 ml-auto d-flex justify-content-md-end flex-wrap">
-              <div class="mw-210 me-5 my-3">
-                <select class="form-select">
-                  <option>Changer le statut</option>
-                  <option>En attente de paiement</option>
-                  <option>Confirmé</option>
-                  <option>Expédié</option>
-                  <option>Livré</option>
+              <form action="{{ route('commande.update', $commande) }}" method="POST" class="d-flex">
+                @csrf
+                @method('PUT')
+                <label class="visually-hidden" for="status">Statut</label>
+                <select class="form-select me-5 my-3" id="status" name="status">
+                  @foreach (App\Models\Commande::STATUTS as $valeur => $libelle)
+                    <option value="{{ $valeur }}" @selected($commande->status === $valeur)>{{ $libelle }}</option>
+                  @endforeach
                 </select>
-              </div>
-              <a class="btn btn-primary my-3" href="#">Enregistrer</a>
+                <button type="submit" class="btn btn-primary my-3">Enregistrer</button>
+              </form>
               <a class="btn btn-dark print ms-5 my-3" href="#">
                 <i class="far fa-print"></i>
               </a>
@@ -58,10 +59,9 @@
                 </div>
                 <div class="media-body">
                   <h6 class="mb-4">Informations sur la commande</h6>
-                  <p class="mb-4">Expédition : Fargo express
-                    <br>Méthode de paiement : carte
-                    <br>Statut : nouveau</p>
-                  <a href="#" class="btn-link-custom">Télécharger les informations</a>
+                  <p class="mb-4">Paiement : {{ $commande->mode_libelle }}
+                    <br>Payée le : {{ $commande->paye_le?->format('d/m/Y H:i') ?? 'non encaissée' }}
+                    <br>Statut : {{ $commande->statut_libelle }}</p>
                 </div>
               </div>
             </div>

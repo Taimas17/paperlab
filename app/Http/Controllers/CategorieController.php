@@ -61,8 +61,10 @@ class CategorieController extends Controller
      */
     public function show(string $id)
     {
-        $categorie = Categorie::find($id);
-        return view('front.pages.produits.detaille', compact('categorie'));
+        return view('front.pages.produit', [
+            'produits' => Categorie::findOrFail($id)->produits,
+            'categories' => Categorie::all(),
+        ]);
     }
 
     /**

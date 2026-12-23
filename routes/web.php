@@ -3,20 +3,19 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FrontController;
-use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\VedetteController;
 use App\Http\Controllers\CategorieController;
 use App\Http\Controllers\ContactController;
-use App\Http\Controllers\LivraisonController;
 use App\Http\Controllers\CommandeController;
 use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\WhishlistController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Shop\CartController;
+use App\Http\Controllers\Shop\CheckoutController;
 
 
 
@@ -37,10 +36,7 @@ Route::get('/front/index',[FrontController::class,'index'])->name('accueil');
 
 Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
 Route::post('register/store', [RegisteredUserController::class, 'store'])->name('register.store');
-Route::get('login-recap', [AuthenticatedSessionController::class, 'creat'])->name('login-recap');
 Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
-Route::post('login/stor', [AuthenticatedSessionController::class, 'stor'])->name('login.stor');
-Route::post('login/stor', [AuthenticatedSessionController::class, 'stor'])->name('login.sto');
 Route::post('login/store', [AuthenticatedSessionController::class, 'store'])->name('login.store');
 
 // Route::get('/panier/add','Shop\CartController@add')->name('cart_add');
@@ -48,7 +44,6 @@ Route::post('login/store', [AuthenticatedSessionController::class, 'store'])->na
 
 Route::post('/panier/add{id}', [CartController::class, 'add'])->name('cart_add');
 Route::get('/panier', [CartController::class, 'index'])->name('cart_index');
-Route::post('/panier/update', [CartController::class, 'update'])->name('cart_update');
 Route::delete('/panier/remove/{id}', [CartController::class, 'remove'])->name('cart_remove');
 Route::get('addquantity/{produitId}', [CartController::class, 'addquantity'])->name('addquantity');
 Route::get('removequantity/{produitId}', [CartController::class, 'removequantity'])->name('removequantity');
@@ -61,50 +56,20 @@ Route::delete('front/pages/remove/{id}', [WhishlistController::class, 'remove'])
 
 
 
-Route::get('/recap', function () {
-    
-    if (!auth()->check()) {
-        $content= Cart::getContent();
-        return view('auth.login-recap', compact('content')); // Affiche la vue si l'utilisateur n'est pas authentifié
-    }
-    
-    $content= Cart::getContent();
-    
-    // Logique pour les utilisateurs authentifiés
-    return view('front.pages.recap', compact('content')); // Affiche la vue pour les utilisateurs authentifiés
-})->name('recap');
-
-Route::get('/livrecap', function () {
-    
-    if (!auth()->check()) {
-        $content = Cart::getContent();
-        return view('auth.login-livrecap', compact('content')); // Affiche la vue si l'utilisateur n'est pas authentifié
-    }
-    
-    $content = Cart::getContent();
-    
-    // Logique pour les utilisateurs authentifiés
-    return view('front.pages.livrecap', compact('content')); // Affiche la vue pour les utilisateurs authentifiés
-})->name('livrecap');
-
-Route::post('livrecap/store', [TransactionController::class, 'store'])->name('transaction.store');
-Route::get('front/pages/conflivrecap', [TransactionController::class, 'conflivrecap'])->name('conflivrecap');
-Route::post('front/pages/confirm', [TransactionController::class, 'confirm'])->name('confirm');
-Route::get('/merci', function () {
-    return view('front.pages.merci')->with('success', 'Votre commande a été bien enregistrée !');
-})->name('merci');
-
-
-Route::post('recap/store', [LivraisonController::class, 'store'])->name('livraison.store');
-Route::get('front/pages/confrecap', [LivraisonController::class, 'confrecap'])->name('confrecap');
-Route::get('front/pages/donnee', [LivraisonController::class, 'donnee'])->name('donnee');
+Route::middleware('auth')->group(function () {
+    Route::get('/commande', [CheckoutController::class, 'create'])->name('commande');
+    Route::post('/commande', [CheckoutController::class, 'store'])->name('commande.enregistrer');
+    Route::get('/commande/{commande}/paiement', [CheckoutController::class, 'paiement'])->name('commande.paiement');
+    Route::get('/commande/{commande}/retour', [CheckoutController::class, 'retour'])->name('commande.retour');
+});
+Route::view('/merci', 'front.pages.merci')->name('merci');
 
 Route::get('front/pages/produit', [FrontController::class, 'produit'])->name('produit');
 Route::get('front/pages/produits/detail/{produit}', [ProduitController::class, 'show'])->name('details');
 Route::get('front/pages/about', [FrontController::class, 'about'])->name('about');
 Route::get('front/pages/contacts/index', [FrontController::class, 'contact'])->name('contact');
 Route::post('front/pages/contacts/store', [ContactController::class, 'store'])->name('contact.store');
-Route::get('front/pages/produits/detail/{vedette}', [FrontController::class, 'show'])->name('detail');
+Route::get('front/pages/vedettes/detail/{vedette}', [FrontController::class, 'show'])->name('vedette.detail');
 Route::get('front/pages/produits/detaille/{category}', [CategorieController::class, 'show'])->name('detaille');
 
 Route::middleware(['auth', 'admin'])->group(function () {
@@ -146,10 +111,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('dashbord/pages/vedettes/destroy/{vedette}', [VedetteController::class,'destroy'])->name('vedette.destroy');
 
     Route::get('dashbord/pages/commandes/index', [CommandeController::class, 'index'])->name('commande.index');
-    Route::get('dashbord/pages/commandes/create', [CommandeController::class,'create'])->name('commande.create');
-    Route::post('dashbord/pages/commandes', [CommandeController::class,'store'])->name('commande.store');
-    Route::get('dashbord/pages/commandes/edit/{id}', [CommandeController::class,'edit'])->name('commandes.edit');
-    Route::put('dashbord/pages/commandes/update/{id}', [CommandeController::class,'update'])->name('commande.update');
+    Route::put('dashbord/pages/commandes/update/{commande}', [CommandeController::class,'update'])->name('commande.update');
     Route::delete('dashbord/pages/commandes/destroy/{commande}', [CommandeController::class,'destroy'])->name('commandes.destroy');
     Route::get('dashbord/pages/commandes/show/{commande}', [CommandeController::class,'show'])->name('commandes.show');
 

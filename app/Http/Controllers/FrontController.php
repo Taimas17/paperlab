@@ -58,12 +58,6 @@ class FrontController extends Controller
     {
         //
     }
-    public function confrecap()
-    {
-        $content = Cart::getContent();
-        $commande= Commande::all();
-        return view('front.pages..confrecap', compact('content', 'commande' ));
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -78,7 +72,7 @@ class FrontController extends Controller
      */
     public function show(string $id)
     {
-        $vedette = Vedette::find($id);
+        $vedette = Vedette::findOrFail($id);
         return view('front.pages.produits.detail', compact('vedette'));
     }
     

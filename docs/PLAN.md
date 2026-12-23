@@ -15,8 +15,8 @@
 |---|---|---|
 | 1 | Base de travail saine | Terminé |
 | 2 | Sécurité | Terminé |
-| 3 | Parcours d'achat réparé | À faire |
-| 4 | Direction visuelle | À faire |
+| 3 | Parcours d'achat réparé | Terminé |
+| 4 | Direction visuelle | En cours : à valider |
 | 5 | Maquettes | À faire |
 | 6 | Intégration | À faire |
 | 7 | Recette | À faire |
@@ -42,11 +42,11 @@
 
 ## Étape 3 : Parcours d'achat réparé
 
-- [ ] Corriger les erreurs 500 : page catégorie, `/recap` et `/livrecap` pour un visiteur.
-- [ ] Calculer le montant côté serveur et vérifier le paiement KKiaPay avant d'enregistrer la commande.
-- [ ] Unifier les deux parcours (paiement en ligne, paiement à la livraison).
-- [ ] Fixer la monnaie : prix de démonstration à décimales, colonne `price` des commandes en entier.
-- [ ] Remplacer l'adresse fixe `user@gmail.com` qui reçoit les notifications de commande.
+- [x] Corriger les erreurs 500 : page catégorie, `/recap` et `/livrecap` pour un visiteur.
+- [x] Calculer le montant côté serveur et vérifier le paiement KKiaPay avant d'enregistrer la commande.
+- [x] Unifier les deux parcours (paiement en ligne, paiement à la livraison).
+- [x] Fixer la monnaie : prix de démonstration à décimales, colonne `price` des commandes en entier.
+- [x] Remplacer l'adresse fixe `user@gmail.com` qui reçoit les notifications de commande.
 
 **Terminé quand :** une commande de test aboutit dans chacun des deux modes, du catalogue au tableau de bord.
 
@@ -71,7 +71,8 @@
 
 - [ ] Gabarit commun, en-tête et pied de page.
 - [ ] Pages, dans l'ordre des maquettes.
-- [ ] Retrait des restes d'un autre projet (« Restaurant Chez Chiro » en accueil).
+- [ ] Vedettes : les relier à de vrais produits (aujourd'hui, ce sont des fiches à part qu'on ne peut pas acheter).
+- [ ] Retrait des restes de l'ancien thème, dont `routes/txt*`, et des restes d'un autre projet (« Restaurant Chez Chiro » en accueil).
 - [ ] Tableau de bord : harmonisation légère.
 
 **Terminé quand :** les pages correspondent aux maquettes et les tests passent.
@@ -89,7 +90,8 @@
 Uniquement sur accord explicite.
 
 - [ ] Sauvegarder la base et les fichiers en ligne.
-- [ ] Passer KKiaPay et les e-mails en réel.
+- [ ] Tester un paiement complet avec les vraies clés de test KKiaPay (jusqu'ici, réponses simulées).
+- [ ] Passer KKiaPay et les e-mails en réel, lancer les migrations, promouvoir un administrateur.
 - [ ] Fusionner, déployer, puis contrôler une commande réelle.
 
 ## Idées pour plus tard

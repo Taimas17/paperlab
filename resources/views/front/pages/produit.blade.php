@@ -247,7 +247,7 @@
     <div class="col-sm-6 col-lg-4 col-xl-3">
         <div class="card card-product grid-1 bg-transparent border-0" data-animate="fadeInUp">
             <figure class="card-img-top position-relative mb-7 overflow-hidden">
-                <a href="{{ route('detail', $produit) }}" class="hover-zoom-in d-block" title="{{ $produit->nom }}">
+                <a href="{{ route('details', $produit) }}" class="hover-zoom-in d-block" title="{{ $produit->nom }}">
                     @php
                         // Convertir la chaîne d'images en tableau
                         $images = explode(',', $produit->image);
@@ -268,12 +268,12 @@
                 </a>
                 
                 <div class="position-absolute d-flex z-index-2 product-actions horizontal">
-                    <a class="text-body-emphasis bg-body bg-dark-hover text-light-hover rounded-circle square product-action shadow-sm " href="{{ route('detail', $produit) }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Ajouter au panier">
+                    <a class="text-body-emphasis bg-body bg-dark-hover text-light-hover rounded-circle square product-action shadow-sm " href="{{ route('details', $produit) }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Ajouter au panier">
                         <svg class="icon icon-shopping-bag-open-light">
                             <use xlink:href="#icon-shopping-bag-open-light"></use>
                         </svg>
                     </a>
-                    <a class="text-body-emphasis bg-body bg-dark-hover text-light-hover rounded-circle square product-action shadow-sm" href="{{ route('detail', $produit) }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Voir en détails">
+                    <a class="text-body-emphasis bg-body bg-dark-hover text-light-hover rounded-circle square product-action shadow-sm" href="{{ route('details', $produit) }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Voir en détails">
                         <span class="d-flex align-items-center justify-content-center">
                             <svg class="icon icon-eye-light">
                                 <use xlink:href="#icon-eye-light"></use>
@@ -301,7 +301,7 @@
                     <ins class="text-decoration-none">{{ $produit->prix }} XOF</ins>
                 </span>
                 <h4 class="product-title card-title text-primary-hover text-body-emphasis fs-15px fw-500 mb-3">
-                    <a class="text-decoration-none text-reset" href="{{ route('detail', $produit) }}">{{ $produit->nom }}</a>
+                    <a class="text-decoration-none text-reset" href="{{ route('details', $produit) }}">{{ $produit->nom }}</a>
                 </h4>
             </div>
         </div>

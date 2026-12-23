@@ -23,7 +23,7 @@
             <h2 class="mb-13">Ma liste de souhait</h2>
         </div>
         @php
-            $wishlistItems = Cart::session('wishlist')->getContent();
+            $wishlistItems = app('wishlist')->getContent();
         @endphp
         @if($wishlistItems->isEmpty())
             <div class="text-center">
