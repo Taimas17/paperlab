@@ -17,8 +17,8 @@
 | 1 | Base de travail saine | Terminé |
 | 2 | Sécurité | Terminé |
 | 3 | Parcours d'achat réparé | Terminé |
-| 4 | Direction visuelle | En cours : à valider |
-| 5 | Maquettes | À faire |
+| 4 | Direction visuelle | Terminé (accueil validé le 23/12/2026) |
+| 5 | Maquettes | En cours : pages à valider |
 | 6 | Intégration | À faire |
 | 7 | Recette | À faire |
 | 8 | Mise en ligne | À faire |
@@ -53,18 +53,24 @@
 
 ## Étape 4 : Direction visuelle
 
-- [ ] Réunir logo, couleurs, photos et textes (à fournir par le client).
-- [ ] Définir palette, typographies, boutons, cartes produit et ton.
-- [ ] Arrêter la liste des pages et la navigation.
+- [ ] Réunir logo, couleurs, photos et textes. Couleurs et textes repris du site ; **logo et photos en bonne qualité toujours attendus**, nécessaires à l'étape 6.
+- [x] Définir palette, typographies, boutons, cartes produit et ton.
+- [x] Arrêter la liste des pages et la navigation.
 
 **Terminé quand :** la direction visuelle est validée.
 
 ## Étape 5 : Maquettes
 
-- [ ] Accueil, en mobile et en ordinateur.
+- [x] Accueil, en mobile et en ordinateur : [`maquettes/accueil.html`](maquettes/accueil.html), validé.
+
+Dessinés dans [`maquettes/pages.html`](maquettes/pages.html), à valider :
+
 - [ ] Catalogue et fiche produit.
 - [ ] Panier, commande et confirmation.
 - [ ] À propos, contact, connexion et inscription.
+- [ ] Paiement, mot de passe oublié, compte et page introuvable.
+
+À décider avant l'étape 6 : garder ou non la liste de souhaits (absente des maquettes), et la TVA (les prix sont affichés HT, le site encaisse ce même montant).
 
 **Terminé quand :** chaque maquette est validée. Aucune intégration avant.
 
@@ -97,4 +103,6 @@ Uniquement sur accord explicite.
 
 ## Idées pour plus tard
 
+- Liste « Mes commandes » dans le compte client (n'existe pas aujourd'hui).
+- Minimum de 100 pièces à faire respecter par le serveur, pas seulement par l'écran : à faire à l'étape 6.
 - Enregistrer avec la commande le sac composé et le fichier du logo (la maquette les montre, le site ne sait pas encore les recevoir). À arbitrer avant l'étape 6.
