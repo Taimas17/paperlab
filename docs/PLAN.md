@@ -8,6 +8,7 @@
 4. **Paiement en mode test (sandbox)** et e-mails non envoyés jusqu'à l'étape 8.
 
 5. **Refonte de zéro :** aucun reste des anciens thèmes. Rien qui ressemble à un site généré par IA : pas de dégradés, pas d'icônes décoratives, des micro-animations utiles.
+6. **L'identité PaperLab ne change pas :** logo et couleurs d'origine (voir `DIRECTION.md`).
 
 ## Suivi
 

@@ -8,10 +8,15 @@ Un emballage est une feuille plate qui se plie. Le site montre ce geste : le vis
 
 ## Principes
 
-- **Couleurs, en aplats :** kraft `#c9a06c`, blanc, noir chaud `#1c1611`, bleu d'imprimerie `#1d3bd1`. Le bleu signale les actions et l'impression.
-- **Caractères :** Darker Grotesque (titres, prix), Hanken Grotesk (texte).
+- **Identité conservée :** le logo Paperlab est posé tel quel, sur fond blanc, jamais redessiné ni recoloré.
+- **Couleurs, en aplats, mesurées sur le site actuel :**
+  - vert du logo `#0c5404`, bleu du logo `#1474d4`, vert du trait `#64a41c` ;
+  - vert émeraude des photos `#047c64` ;
+  - kraft `#e4b47c`, noir `#020200` et blanc des étiquettes de prix.
+- **Usage :** émeraude pour l'ouverture, bleu pour les actions, noir et blanc pour les prix, vert du logo pour les contacts.
+- **Caractère :** Urbanist, géométrique et proche du logo.
 - **Formes :** angles droits, bord dentelé des sacs entre deux zones. Ni ombres floues, ni coins arrondis, ni cartes flottantes.
-- **Images :** objets dessinés à la même échelle, puis vraies photos des produits quand elles seront fournies.
+- **Images :** vraies photos des sacs sur fond émeraude, et objets dessinés à la même échelle.
 - **Mots plutôt qu'icônes :** « Panier 3 », « Ajouter ».
 - **Ton :** concret et court. Aucun témoignage, chiffre ou label inventé.
 
@@ -21,4 +26,6 @@ Chacune montre quelque chose : le sac se plie, l'encre se pose, la boîte s'ouvr
 
 ## À fournir
 
-Logo, photos des produits, prix réels, dimensions et quantités minimales, couleurs d'encre et papiers réellement disponibles.
+- Le logo en SVG, PDF ou grand PNG, et les photos d'origine : la maquette utilise des extraits d'une capture d'écran, trop petits pour le site.
+- Les dimensions exactes de F1, F2 et F3 : elles étaient coupées sur la capture. Lues ainsi : 26,5 × 18 × 14, 36 × 30 × 14 et 34 × 30 × 13,5 cm.
+- Le reste du catalogue, les papiers et les encres réellement proposés.
