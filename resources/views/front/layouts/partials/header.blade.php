@@ -85,7 +85,7 @@
                 <use xlink:href="#icon-star-light"></use>
             </svg>
             <span class="badge bg-dark text-white position-absolute top-0 start-100 translate-middle mt-4 rounded-circle fs-13px p-0 square" style="--square-size: 18px">
-              {{ Cart::session('wishlist')->getContent()->count() }}
+              {{ app('wishlist')->getContent()->count() }}
             </span>
         </a>
         

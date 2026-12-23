@@ -14,11 +14,11 @@ class CategorieTableSeeder extends Seeder
      */
     public function run(): void
     {
-        Categorie::create(['Label'=>'Boites', 'image'=> 'assets/images/7.jpg']);
-        Categorie::create(['Label'=>'Emballages Shawarma', 'image'=> 'assets/images/7.jpg']);
-        Categorie::create(['Label'=>'Emballages alimentaires', 'image'=> 'assets/images/7.jpg']);
-        Categorie::create(['Label'=>'Emballages Cadeaux','image'=> 'assets/images/7.jpg']);
-        Categorie::create(['Label'=>'Emballages Bijoux', 'image'=> 'assets/images/7.jpg']);
-        Categorie::create(['Label'=>'Papiers Crafts', 'image'=> 'assets/images/7.jpg']);
+        Categorie::create(['label'=>'Boites', 'image'=> 'assets/images/7.jpg']);
+        Categorie::create(['label'=>'Emballages Shawarma', 'image'=> 'assets/images/7.jpg']);
+        Categorie::create(['label'=>'Emballages alimentaires', 'image'=> 'assets/images/7.jpg']);
+        Categorie::create(['label'=>'Emballages Cadeaux','image'=> 'assets/images/7.jpg']);
+        Categorie::create(['label'=>'Emballages Bijoux', 'image'=> 'assets/images/7.jpg']);
+        Categorie::create(['label'=>'Papiers Crafts', 'image'=> 'assets/images/7.jpg']);
     }
 }

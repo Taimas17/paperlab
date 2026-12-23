@@ -53,7 +53,7 @@
                                 <div class="col-md-9">
                                     <div class="mb-7">
                                         <label class="mb-4 fs-13px ls-1 fw-semibold text-uppercase" for="price">Prix</label>
-                                        <input type="text" placeholder="$00.0" class="form-control" id="price" name="prix" value="{{ old('prix', $produit->prix) }}" required>
+                                        <input type="number" step="1" min="1" placeholder="150" class="form-control" id="price" name="prix" value="{{ old('prix', $produit->prix) }}" required>
                                     </div>
                                 </div>
                             </div>

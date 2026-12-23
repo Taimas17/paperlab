@@ -27,8 +27,8 @@
           </div>
         @endif
         <h2 class="text-center fs-2 mt-12 mb-13">Panier</h2>
-        <!-- <form class="table-responsive-md pb-8 pb-lg-10" action="{{ route('cart_update') }}" method="post"> -->
-        <!-- @csrf -->
+        
+        
         <table class="table border">
           <thead class="bg-body-secondary">
             <tr class="fs-15px letter-spacing-01 fw-semibold text-uppercase text-body-emphasis">
@@ -73,9 +73,11 @@
                 </div>
               </td>
               <td class="align-middle text-end pe-8">
-                <a href="{{ route('cart_remove', $item->id) }}" class="d-block text-secondary">
-                  <i class="fa fa-times"></i>
-                </a>
+                <form action="{{ route('cart_remove', $item->id) }}" method="POST" class="d-inline">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="btn btn-link text-secondary p-0" aria-label="Retirer {{ $item->name }}">Retirer</button>
+                </form>
               </td>
             </tr>
             @endforeach
@@ -110,7 +112,7 @@
             <form>
               <div class="d-flex mb-5">
               <div class="form-check me-6 me-lg-9">
-                <a class="btn btn-outline-dark" href="{{ route('livrecap') }}">
+                <a class="btn btn-outline-dark" href="{{ route('commande') }}">
                   Paiement à la livraison
                 </a>
               </div>
@@ -131,7 +133,7 @@
                   <span>Total :</span>
                   <span id="total" class="d-block ml-auto text-body-emphasis fw-bold">F CFA{{ Cart::getTotal() }}</span>
                 </div>
-                <a href="{{ route('recap') }}" class="btn w-100 btn-dark btn-hover-bg-primary btn-hover-border-primary" title="Passer à la caisse">Passer à la caisse</a>
+                <a href="{{ route('commande') }}" class="btn w-100 btn-dark btn-hover-bg-primary btn-hover-border-primary" title="Passer à la caisse">Passer à la caisse</a>
               </div>
             </div>
           </div>

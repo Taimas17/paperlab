@@ -85,14 +85,14 @@
     @foreach($vedettes as $vedette)
       <div class="card card-product grid-1 bg-transparent border-0" data-animate="fadeInUp">
         <figure class="card-img-top position-relative mb-7 overflow-hidden ">
-          <a href="{{route('detail',  $vedette)}}" class="hover-zoom-in d-block" title="Sac Emballage Cadeau">
+          <a href="{{route('vedette.detail', $vedette)}}" class="hover-zoom-in d-block" title="Sac Emballage Cadeau">
             <img src="{{ asset('storage/'. $vedette->image) }}" data-src="{{ asset('storage/'. $vedette->image) }}" class="img-fluid lazy-image w-100" alt="Gel Douche Enrichi" width="330" height="440">
           </a>
           <div class="position-absolute product-flash z-index-2 ">
             <span class="badge badge-product-flash on-new">Nouveau</span>
           </div>
           <div class="position-absolute d-flex z-index-2 product-actions horizontal">
-            <a class="text-body-emphasis bg-body bg-dark-hover text-light-hover rounded-circle square product-action shadow-sm" href="{{ route('detail', $vedette) }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Voir en détails">
+            <a class="text-body-emphasis bg-body bg-dark-hover text-light-hover rounded-circle square product-action shadow-sm" href="{{ route('vedette.detail', $vedette) }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Voir en détails">
               <span class="d-flex align-items-center justify-content-center">
                   <svg class="icon icon-eye-light">
                       <use xlink:href="#icon-eye-light"></use>
@@ -108,7 +108,7 @@
         <div class="card-body text-center p-0">
           <span class="d-flex align-items-center price text-body-emphasis fw-bold justify-content-center mb-3 fs-6">{{$vedette->prix}}</span>
           <h4 class="product-title card-title text-primary-hover text-body-emphasis fs-15px fw-500 mb-3">
-            <a class="text-decoration-none text-reset" href="{{ route('detail', $vedette) }}">{{$vedette->nom}}</a>
+            <a class="text-decoration-none text-reset" href="{{ route('vedette.detail', $vedette) }}">{{$vedette->nom}}</a>
           </h4>
         </div>
       </div>
@@ -261,7 +261,7 @@
             <div class="col-md-4 col-sm-6 col-12">
                 <div class="card card-product grid-2 bg-transparent border-0" data-animate="fadeInUp">
                     <figure class="card-img-top position-relative mb-7 overflow-hidden">
-                        <a href="{{ route('detail', $produit) }}" class="hover-zoom-in d-block" title="{{ $produit->nom }}">
+                        <a href="{{ route('details', $produit) }}" class="hover-zoom-in d-block" title="{{ $produit->nom }}">
                             @php
                                 // Récupérer les chemins des images
                                 $images = explode(',', $produit->image);
@@ -281,7 +281,7 @@
                             @endif
                         </a>
                         <div class="position-absolute d-flex z-index-2 product-actions vertical">
-                            <a class="text-body-emphasis bg-body bg-dark-hover text-light-hover rounded-circle square product-action shadow-sm" href="{{ route('detail', $produit) }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Voir en détails">
+                            <a class="text-body-emphasis bg-body bg-dark-hover text-light-hover rounded-circle square product-action shadow-sm" href="{{ route('details', $produit) }}" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Voir en détails">
                                 <span class="d-flex align-items-center justify-content-center">
                                     <svg class="icon icon-eye-light">
                                         <use xlink:href="#icon-eye-light"></use>
@@ -310,7 +310,7 @@
                             {{ $produit->nom }}
                         </h4>
                         <div class="d-flex align-items-center fs-12px justify-content-center">
-                            <span class="reviews ms-4 pt-3 fs-14px"><a href="{{ route('detail', $produit) }}">Détails</a></span>
+                            <span class="reviews ms-4 pt-3 fs-14px"><a href="{{ route('details', $produit) }}">Détails</a></span>
                         </div>
                     </div>
                 </div>

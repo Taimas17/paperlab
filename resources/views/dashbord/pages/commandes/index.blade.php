@@ -62,7 +62,7 @@
                     <td>{{ $commande->amount }}</td>
                     <td>
                         <span class="badge rounded-lg rounded-pill alert py-3 px-4 mb-0 alert-warning border-0 text-capitalize fs-12">
-                            {{ $commande->status ?? 'En attente' }}
+                            {{ $commande->statut_libelle }}
                         </span>
                     </td>
                     <td>{{ $commande->created_at->format('Y-m-d') }}</td>
@@ -75,7 +75,6 @@
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-end m-0">
                                     <a class="dropdown-item" href="{{ route('commandes.show', $commande->id) }}">Voir en détail</a>
-                                    <a class="dropdown-item" href="{{ route('commandes.edit', $commande->id) }}">Modifier</a>
                                     <form action="{{ route('commandes.destroy', $commande->id) }}" method="POST" style="display:inline;">
                                         @csrf
                                         @method('DELETE')

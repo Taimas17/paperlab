@@ -23,22 +23,24 @@
             <h2 class="mb-13">Ma liste de souhait</h2>
         </div>
         @php
-            $wishlistItems = Cart::session('wishlist')->getContent();
+            $wishlistItems = app('wishlist')->getContent();
         @endphp
         @if($wishlistItems->isEmpty())
             <div class="text-center">
                 <p>Votre liste de souhait a été vidé.</p>
             </div>
         @else
-            <form class="table-responsive-md">
+            <div class="table-responsive-md">
                 <table class="table" style="min-width: 710px">
                     <tbody>
                     @foreach($wishlistItems as $item)
                         <tr class="border">
                             <th scope="row" class="ps-xl-10 py-6 d-flex align-items-center border-0">     
-                                    <a href="{{ route('wishlist.remove', ['id' => $item->id]) }}" class="btn btn-link text-muted fw-lighter p-0">
-                                        <i class="fas fa-times"></i>
-                                    </a>
+                                    <form action="{{ route('wishlist.remove', $item->id) }}" method="POST" class="d-inline">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="btn btn-link text-muted p-0" aria-label="Retirer {{ $item->name }}">Retirer</button>
+                </form>
                                 <div class="d-flex align-items-center">
                                     <div class="ms-6 me-7">
                                         @php 

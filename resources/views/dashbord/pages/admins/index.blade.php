@@ -14,6 +14,9 @@
                 </a>
             </div>
         </div>
+        @foreach (["success", "danger"] as $type)
+            @if (session($type)) <div class="alert alert-{{ $type }}">{{ session($type) }}</div> @endif
+        @endforeach
         <div class="card mb-4 rounded-4 p-7">
             <div class="card-header bg-transparent px-0 pt-0 pb-7">
                 <div class="row align-items-center justify-content-between">
@@ -30,6 +33,7 @@
                                 <th class="align-middle" scope="col">Noms</th>
                                 <th class="align-middle" scope="col">Email</th>
                                 <th class="align-middle" scope="col">Date de création</th>
+                                <th class="align-middle" scope="col">Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -37,18 +41,24 @@
                                 <tr>
                                     <td>
                                         <div class="d-flex align-items-center flex-nowrap">
-                                            <img src="#" data-src="../assets/images/dashboard/avatar-1.png" alt="{{ $admin->username }}" width="60" height="60" class="lazy-image rounded-pill">
+                                            <img src="#" data-src="../assets/images/dashboard/avatar-1.png" alt="{{ $admin->name }}" width="60" height="60" class="lazy-image rounded-pill">
                                             <div class="ms-5">
-                                                <a href="{{ route('admin.show', $admin->id) }}" title="{{ $admin->username }}">{{ $admin->username }}</a>
+                                                <span>{{ $admin->name }}</span>
                                                 <span class="d-block fs-13px text-muted">Seller ID#{{ $admin->id }}</span>
                                             </div>
                                         </div>
                                     </td>
                                     <td>{{ $admin->email }}</td>
                                     <td>{{ $admin->created_at->format('d.m.Y') }}</td>
-                                    {{-- <td class="text-center">
-                                        <a href="{{ route('admin.show', $admin->id) }}" class="btn btn-primary fs-13px btn-xs py-4">Détails</a>
-                                    </td> --}}
+                                    <td>
+                                        @unless ($admin->is(auth()->user()))
+                                        <form action="{{ route('admins.destroy', $admin) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-link text-danger p-0">Supprimer</button>
+                                        </form>
+                                        @endunless
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>

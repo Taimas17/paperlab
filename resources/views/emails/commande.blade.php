@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Commande Notification</title>
+    <title>Nouvelle commande</title>
 </head>
 <body>
     <h1>Vous avez une nouvelle commande!</h1>
@@ -13,16 +13,17 @@
         <li>Pays : {{ $commande->pays }}</li>
         <li>Ville : {{ $commande->ville }}</li>
         <li>Téléphone : {{ $commande->phone }}</li>
-        <li>Montant : {{ $commande->amount }}</li>
+        <li>Montant : {{ number_format($commande->amount, 0, ',', ' ') }} F CFA</li>
+        <li>Paiement : {{ $commande->mode_libelle }}</li>
         <li>ID de transaction : {{ $commande->transaction_id }}</li>
     </ul>
 
     <h2>Produits commandés :</h2>
     <ul>
-        @foreach ($items as $item)
+        @foreach ($commande->produits as $item)
             <li>
                 Nom : {{ $item->nom }} <br>
-                Quantité : {{ $item->qty }} <br>
+                Quantité : {{ $item->pivot->qty }} <br>
             </li>
         @endforeach
     </ul>

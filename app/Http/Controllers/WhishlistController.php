@@ -51,16 +51,16 @@ class WhishlistController extends Controller
         $produit = Produit::findOrFail($request->id);
     
         // Vérifie si le produit est déjà dans la wishlist
-        $wishlistItem = Cart::session('wishlist')->get($produit->id);
+        $wishlistItem = app('wishlist')->get($produit->id);
         $images = explode(',', $produit->image); 
         if ($wishlistItem) {
             // Si le produit est déjà dans la wishlist, on peut mettre à jour la quantité
-            Cart::session('wishlist')->update($produit->id, [
+            app('wishlist')->update($produit->id, [
                 'quantity' => $wishlistItem->quantity + $request->quantity
             ]);
         } else {
             // Ajout du produit à la wishlist
-            Cart::session('wishlist')->add([
+            app('wishlist')->add([
                 'id' => $produit->id,
                 'name' => $produit->nom,
                 'price' => $produit->prix,
@@ -79,7 +79,7 @@ class WhishlistController extends Controller
     public function remove(Request $request, $id)
 {
     // Supprimez l'article du panier en utilisant l'ID
-    Cart::session(auth()->id())->remove($id);
+    app('wishlist')->remove($id);
 
     // Redirigez avec un message de succès
     return redirect()->back()->with('success', 'Produit supprimé de votre liste de souhaits.');
@@ -88,7 +88,7 @@ class WhishlistController extends Controller
         
     public function vider_wishlist(Request $request) {
         // Vider la wishlist
-        Cart::session('wishlist')->clear();
+        app('wishlist')->clear();
     
         // Afficher un message de succès
         session()->flash('success', 'La wishlist a été vidée !');

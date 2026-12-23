@@ -15,7 +15,7 @@ class CartController extends Controller
 {
     // Validation de la quantité
     $request->validate([
-        'quantity' => 'required|integer|min:1',
+        'quantity' => 'required|integer|min:1|max:100000',
     ]);
 
     // Récupérer le produit par ID
@@ -57,11 +57,11 @@ class CartController extends Controller
     
      
     public function addquantity($produitId, Request $request) {
-        $quantity = $request->input('quantity', 1); // Par défaut à 1 si non spécifié
+        $quantity = max(1, (int) $request->input('quantity', 1));
     
         // Mettre à jour la quantité de l'article dans le panier
         Cart::update($produitId, [
-            'quantity' => $quantity
+            'quantity' => ['relative' => false, 'value' => $quantity],
         ]);
         
         // Recalculer le sous-total et le total
@@ -80,7 +80,7 @@ class CartController extends Controller
     $item = Cart::get($produitId);
     if ($item && $item->quantity > 1) {
         Cart::update($produitId, [
-            'quantity' => $item->quantity - 1
+            'quantity' => -1
         ]);
     }
 
@@ -110,13 +110,6 @@ public function remove($id) {
     Cart::remove($id);
     
     return redirect()->route('cart_index')->with('success', 'Article supprimé du panier.');
-}
-public function recap()
-{
-    $content = Cart::getContent();
-    $shippingInfo = request()->session()->get('shipping_info'); // Ajustez selon la façon dont vous stockez ces informations
-
-    return view('front/pages/recap', compact('content'));
 }
 
 

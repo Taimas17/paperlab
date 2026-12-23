@@ -26,18 +26,18 @@
                 <h3 class="fs-4 mb-10">Se connecter</h3>
                 <form method="POST" action="{{route('login.store')}}" class>
                   @csrf
-									@if(session('danger'))
-										<div class="alert alert-danger">{{ session('danger') }}</div>
-									@endif
+									@if ($errors->any())
+                    <div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>
+                  @endif
                   <div class="form-group mb-6">
                     <label for="email" class="visually-hidden">Adresse e-mail</label>
-                    <input type="email" class="form-control" id="email" name="email" placeholder="Adresse e-mail">
+                    <input type="email" class="form-control" id="email" name="email" value="{{ old('email') }}" placeholder="Adresse e-mail">
                   </div>
                   <div class="form-group mb-6">
                     <label for="password" class="visually-hidden">Mot de passe</label>
                     <input type="password" class="form-control" id="password" placeholder="Mot de passe" name="password">
                   </div>
-                  <a href="#" class="d-inline-block fs-15 lh-12 mb-7">Mot de passe oublié ?</a>
+                  <a href="{{ route('password.request') }}" class="d-inline-block fs-15 lh-12 mb-7">Mot de passe oublié ?</a>
                   <button type="submit" class="btn btn-primary w-100 mb-7">Envoyer</button>
                   <div class="form-check mb-7 d-flex">
                     <input type="checkbox" class="form-check-input rounded-0" id="customCheck1" name="remember">
