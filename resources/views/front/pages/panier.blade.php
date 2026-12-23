@@ -73,9 +73,11 @@
                 </div>
               </td>
               <td class="align-middle text-end pe-8">
-                <a href="{{ route('cart_remove', $item->id) }}" class="d-block text-secondary">
-                  <i class="fa fa-times"></i>
-                </a>
+                <form action="{{ route('cart_remove', $item->id) }}" method="POST" class="d-inline">
+                  @csrf
+                  @method('DELETE')
+                  <button type="submit" class="btn btn-link text-secondary p-0" aria-label="Retirer {{ $item->name }}">Retirer</button>
+                </form>
               </td>
             </tr>
             @endforeach

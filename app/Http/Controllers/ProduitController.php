@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Produit;
 use App\Models\Categorie;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ProduitController extends Controller
 {
@@ -34,7 +35,7 @@ class ProduitController extends Controller
     {
         // Validation
         $request->validate([
-            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
             'nom' => 'required|string|max:255',
             'description' => 'required|string',
             'feature' => 'nullable|string',
@@ -46,11 +47,7 @@ class ProduitController extends Controller
         $imagePaths = [];
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $image) {
-                // Conserver le nom d'origine du fichier
-                $originalName = $image->getClientOriginalName();
-                // Stocker l'image avec le nom d'origine dans le dossier
-                $image->storeAs('assets/images', $originalName, 'public');
-                $imagePaths[] = 'assets/images/' . $originalName; // Ajouter le chemin au tableau
+                $imagePaths[] = $image->store('assets/images', 'public');
             }
         }
     
@@ -62,7 +59,7 @@ class ProduitController extends Controller
             'image' => $imageString, // Stocker les chemins comme une chaîne
             'nom' => $request->input('nom'),
             'description' => $request->input('description'),
-            'feature' => $request->input('feature'),
+            'feature' => $request->input('feature') ?? '',
             'prix' => $request->input('prix'),
             'categorie_id' => $request->input('categorie_id'),
         ]);
@@ -110,7 +107,7 @@ class ProduitController extends Controller
 {
     // Validation des données
     $request->validate([
-        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048', // Validation de l'image
+        'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048', // Validation de l'image
         'nom' => 'required|string|max:255', // Validation du nom
         'description' => 'required|string', // Validation de la description
         'feature' => 'nullable|string', // Validation des caractéristiques (optionnel)
@@ -125,7 +122,7 @@ class ProduitController extends Controller
     if ($request->hasFile('image')) {
         // Supprimer l'ancienne image si elle existe
         if ($produit->image) {
-            Storage::disk('public')->delete($produit->image);
+            Storage::disk('public')->delete(explode(',', $produit->image));
         }
         
         // Stocker la nouvelle image
@@ -140,7 +137,7 @@ class ProduitController extends Controller
         'image' => $imagePath,
         'nom' => $request->input('nom'),
         'description' => $request->input('description'),
-        'feature' => $request->input('feature'),
+        'feature' => $request->input('feature') ?? '',
         'prix' => $request->input('prix'),
         'categorie_id' => $request->input('categorie_id'),
     ]);

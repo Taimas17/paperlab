@@ -29,9 +29,13 @@ php artisan serve
 
 Le site est alors sur <http://localhost:8000>. `migrate --seed` crée des données de démonstration et un compte administrateur, défini dans `database/seeders/AdminTableSeeder.php` : à n'utiliser qu'en local.
 
-### Fichiers du thème
+### Administrateurs
 
-Les styles, scripts et images du thème ne sont pas dans Git. Les copier dans `storage/app/public/assets/` (on doit y trouver `css/theme.css`). Sans eux, le site fonctionne mais s'affiche sans mise en forme.
+Les pages `dashbord/*` sont réservées aux comptes administrateurs. Pour donner l'accès à un compte existant :
+
+```bash
+php artisan admin:promouvoir adresse@exemple.com
+```
 
 ## Tests
 
@@ -77,7 +81,7 @@ Create these repository secrets (values managed outside Git):
 
 Notes:
 - The remote `.env` is managed on the server (hPanel/File Manager) and is not part of Git. It is preserved during deploy.
-- Migrations are not executed by default.
+- Migrations are not executed by default. After the `is_admin` migration, promote at least one account with `php artisan admin:promouvoir`, otherwise nobody can open the dashboard.
 
 ### First-time server setup
 

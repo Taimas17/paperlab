@@ -7,12 +7,14 @@
 3. **Une idée nouvelle va dans « Idées pour plus tard »**, pas dans l'étape en cours.
 4. **Paiement en mode test (sandbox)** et e-mails non envoyés jusqu'à l'étape 8.
 
+5. **Refonte de zéro :** aucun reste des anciens thèmes. Rien qui ressemble à un site généré par IA : pas de dégradés, pas d'icônes décoratives, des micro-animations utiles.
+
 ## Suivi
 
 | Étape | Contenu | État |
 |---|---|---|
-| 1 | Base de travail saine | En cours : attend les fichiers du thème |
-| 2 | Sécurité | À faire |
+| 1 | Base de travail saine | Terminé |
+| 2 | Sécurité | Terminé |
 | 3 | Parcours d'achat réparé | À faire |
 | 4 | Direction visuelle | À faire |
 | 5 | Maquettes | À faire |
@@ -25,16 +27,16 @@
 - [x] Isoler la base de test : lancer les tests vidait la base de travail (`phpunit.xml`).
 - [x] Remettre les tests au vert (9 échecs sur 25 au départ).
 - [x] Comparer puis supprimer la copie `paperLab/` et `routes/txt.php`.
-- [ ] Récupérer les fichiers du thème (`storage/assets`), absents du dépôt.
+- [x] ~~Récupérer les fichiers du thème.~~ Abandonné : refonte de zéro, sans l'ancien thème (23/12/2026).
 - [x] Remplacer le README par les instructions d'installation du projet.
 
-**Terminé quand :** le projet s'installe depuis zéro, s'affiche avec ses styles et tous les tests passent.
+**Terminé quand :** le projet s'installe depuis zéro, démarre et tous les tests passent.
 
 ## Étape 2 : Sécurité
 
-- [ ] Ajouter un rôle administrateur et protéger toutes les routes `dashbord/*`.
-- [ ] Passer en POST ou DELETE les actions faites en GET : suppressions, déconnexion, création de commande.
-- [ ] Contrôler les fichiers envoyés (noms d'origine conservés, donc écrasement possible).
+- [x] Ajouter un rôle administrateur et protéger toutes les routes `dashbord/*`.
+- [x] Passer en POST ou DELETE les actions faites en GET : suppressions, déconnexion, création de commande.
+- [x] Contrôler les fichiers envoyés (noms d'origine conservés, donc écrasement possible).
 
 **Terminé quand :** des tests prouvent qu'un visiteur et un client n'accèdent à aucune page d'administration.
 

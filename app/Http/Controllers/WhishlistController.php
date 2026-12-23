@@ -79,7 +79,7 @@ class WhishlistController extends Controller
     public function remove(Request $request, $id)
 {
     // Supprimez l'article du panier en utilisant l'ID
-    Cart::session(auth()->id())->remove($id);
+    Cart::session('wishlist')->remove($id);
 
     // Redirigez avec un message de succès
     return redirect()->back()->with('success', 'Produit supprimé de votre liste de souhaits.');

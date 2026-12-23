@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Admin;
 use App\Models\Commande;
 use App\Models\Categorie;
 use App\Models\Produit;
 use App\Models\User;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 
@@ -23,86 +23,49 @@ class AdminController extends Controller
         $produitsCount = Produit::count();
         return view('dashbord/index', compact('commandesCount', 'produitsCount', 'revenues', 'categoriesCount'));
      }
-     public function index()
-     {
-        $admins=User::All();
-        return view('dashbord/pages/admins/index', compact('admins'));
- 
-     }
+    public function index()
+    {
+        $admins = User::where('is_admin', true)->get();
 
-    /**
-     * Show the form for creating a new resource.
-     */
+        return view('dashbord/pages/admins/index', compact('admins'));
+    }
+
     public function create()
     {
-        $admins=Admin::All();
-        return view('dashbord/pages/admins/create', compact('admins'));
+        return view('dashbord/pages/admins/create');
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Crée le compte puis envoie un lien pour que la personne choisisse son mot de passe.
      */
     public function store(Request $request)
     {
-        $ramdomString = Str::random(10);
-        $request->validate([
-            'email'=> 'required|email|unique:users',
-            'username'=> 'required|string',
+        $data = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users',
         ]);
-        User::create([
-            'name'=>$request->name,
-            'email'=>$request->email,
-            'password'=>$ramdomString,
-        ]);
-        session()->flash('success', "Nouveau Administrateur ajouter avec succès");
-        Mail::to($request->email)->send(new Contact($ramdomString));
-        return redirect()->route('admins');
-    }
-    
-    /**
-     * Display the specified resource.
-     */
-    public function show($id)
-    {
-        // Récupère l'administrateur par ID
-        $admin = Admin::findOrFail($id);
 
-        // Passe l'administrateur à la vue
-        return view('admin.show', compact('admin'));
-    }
-    
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Admin $admin)
-    {
-        return view('admin/pages/admins/edit', compact('admin'));
-    
-    
+        $admin = (new User)->forceFill($data + [
+            'password' => Str::random(40),
+            'is_admin' => true,
+        ]);
+        $admin->save();
+
+        Password::sendResetLink(['email' => $admin->email]);
+
+        return redirect()->route('admins')->with('success', 'Administrateur ajouté. Un lien lui a été envoyé pour choisir son mot de passe.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Admin $admin)
+    public function destroy(Request $request, User $admin)
     {
-        $ramdomString = Str::random(10);
-        $admin->update([
-            "name" => $request-> name,
-            "email"=> $request-> email,
-            "password"=>$ramdomString ,
-        ]);
-        session()->flash('warning', "Modification effectuée avec succés");
-        return redirect()->route('admins');
-    }
+        abort_unless($admin->is_admin, 404);
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Admin $admin)
-    {
-         $admin -> delete();
-         session()->flash('danger', "L'administrateur a été bien supprimé");
-         return redirect()->route('admins.index');
+        if ($admin->is($request->user())) {
+            return redirect()->route('admins')->with('danger', 'Vous ne pouvez pas supprimer votre propre compte.');
+        }
+
+        $admin->delete();
+
+        return redirect()->route('admins')->with('success', "L'administrateur a été supprimé.");
     }
 }

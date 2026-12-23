@@ -33,7 +33,7 @@ class CategorieController extends Controller
       // Valider les données envoyées par le formulaire
       $validator = Validator::make($request->all(), [
         'label' => 'required|string|max:255',
-        'image' => 'nullable|image|mimes:jpg,jpeg,png,bmp,gif,svg|max:2048',
+        'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ]);
     
     if ($validator->fails()) {
@@ -43,6 +43,7 @@ class CategorieController extends Controller
     // Créer une nouvelle instance de la catégorie
     $categorie = new Categorie();
     $categorie->label = $request->input('label');
+    $categorie->image = '';
 
     if ($request->hasFile('image')) 
     {

@@ -94,7 +94,10 @@
                     <img src="{{ asset('storage/assets/images/dashboard/avatar-2.png') }}" alt="Ronald Hunter" class="rounded-circle" width="40">
                   </a>
                   <div class="dropdown-menu dropdown-menu-end w-100">
-                    <a class="dropdown-item" href="{{route('logout')}}">Logout</a>
+                    <form action="{{ route('logout') }}" method="POST">
+                      @csrf
+                      <button type="submit" class="dropdown-item">Se déconnecter</button>
+                    </form>
                   </div>
                 </div>
               </div>

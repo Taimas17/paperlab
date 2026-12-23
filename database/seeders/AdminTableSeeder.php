@@ -2,22 +2,27 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Database\Seeder;
 
 class AdminTableSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Compte de démonstration, au mot de passe public : jamais en production.
      */
     public function run(): void
     {
-        User::create([
+        if (app()->isProduction()) {
+            $this->command?->warn('Compte administrateur de démonstration non créé en production.');
+
+            return;
+        }
+
+        (new User)->forceFill([
             'name' => 'Admin',
             'email' => 'admin@gmail.com',
-            'password' => Hash::make("paperlab")
-        ]);
+            'password' => 'paperlab',
+            'is_admin' => true,
+        ])->save();
     }
 }

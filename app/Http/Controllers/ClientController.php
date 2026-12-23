@@ -75,7 +75,7 @@ class ClientController extends Controller
      */
     public function destroy($id)
     {
-        $user = User::findOrFail($id);
+        $user = User::where('is_admin', false)->findOrFail($id);
         $user->delete();
         return redirect(route('client.index'))->with('success', 'Client supprimé avec succès !');
     
