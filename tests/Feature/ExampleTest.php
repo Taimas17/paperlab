@@ -1,7 +1,9 @@
 <?php
 
-it('returns a successful response', function () {
-    $response = $this->get('/');
+it('redirige la racine vers l\'accueil', function () {
+    $this->get('/')->assertRedirect(route('accueil'));
+});
 
-    $response->assertStatus(200);
+it('affiche l\'accueil', function () {
+    $this->get(route('accueil'))->assertOk();
 });
