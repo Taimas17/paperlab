@@ -1,0 +1,95 @@
+# PaperLab : plan de conception
+
+## Règles
+
+1. **On ne travaille pas en production.** Le workflow `deploy.yml` déploie à chaque push sur `master` ou `main`. Rien n'est donc fusionné avant l'étape 8.
+2. **Les étapes se suivent dans l'ordre.** On n'ouvre pas une étape tant que la précédente n'est pas validée.
+3. **Une idée nouvelle va dans « Idées pour plus tard »**, pas dans l'étape en cours.
+4. **Paiement en mode test (sandbox)** et e-mails non envoyés jusqu'à l'étape 8.
+
+## Suivi
+
+| Étape | Contenu | État |
+|---|---|---|
+| 1 | Base de travail saine | À faire |
+| 2 | Sécurité | À faire |
+| 3 | Parcours d'achat réparé | À faire |
+| 4 | Direction visuelle | À faire |
+| 5 | Maquettes | À faire |
+| 6 | Intégration | À faire |
+| 7 | Recette | À faire |
+| 8 | Mise en ligne | À faire |
+
+## Étape 1 : Base de travail saine
+
+- [ ] Isoler la base de test : aujourd'hui, lancer les tests vide la base de travail (`phpunit.xml`).
+- [ ] Remettre les tests au vert (9 échecs sur 25 après compilation des assets).
+- [ ] Comparer puis supprimer la copie `paperLab/` et `routes/txt.php`.
+- [ ] Récupérer les fichiers du thème (`storage/assets`), absents du dépôt.
+- [ ] Remplacer le README par les instructions d'installation du projet.
+
+**Terminé quand :** le projet s'installe depuis zéro, s'affiche avec ses styles et tous les tests passent.
+
+## Étape 2 : Sécurité
+
+- [ ] Ajouter un rôle administrateur et protéger toutes les routes `dashbord/*`.
+- [ ] Passer en POST ou DELETE les actions faites en GET : suppressions, déconnexion, création de commande.
+- [ ] Contrôler les fichiers envoyés (noms d'origine conservés, donc écrasement possible).
+
+**Terminé quand :** des tests prouvent qu'un visiteur et un client n'accèdent à aucune page d'administration.
+
+## Étape 3 : Parcours d'achat réparé
+
+- [ ] Corriger les erreurs 500 : page catégorie, `/recap` et `/livrecap` pour un visiteur.
+- [ ] Calculer le montant côté serveur et vérifier le paiement KKiaPay avant d'enregistrer la commande.
+- [ ] Unifier les deux parcours (paiement en ligne, paiement à la livraison).
+- [ ] Fixer la monnaie : prix de démonstration à décimales, colonne `price` des commandes en entier.
+- [ ] Remplacer l'adresse fixe `user@gmail.com` qui reçoit les notifications de commande.
+
+**Terminé quand :** une commande de test aboutit dans chacun des deux modes, du catalogue au tableau de bord.
+
+## Étape 4 : Direction visuelle
+
+- [ ] Réunir logo, couleurs, photos et textes (à fournir par le client).
+- [ ] Définir palette, typographies, boutons, cartes produit et ton.
+- [ ] Arrêter la liste des pages et la navigation.
+
+**Terminé quand :** la direction visuelle est validée.
+
+## Étape 5 : Maquettes
+
+- [ ] Accueil, en mobile et en ordinateur.
+- [ ] Catalogue et fiche produit.
+- [ ] Panier, commande et confirmation.
+- [ ] À propos, contact, connexion et inscription.
+
+**Terminé quand :** chaque maquette est validée. Aucune intégration avant.
+
+## Étape 6 : Intégration
+
+- [ ] Gabarit commun, en-tête et pied de page.
+- [ ] Pages, dans l'ordre des maquettes.
+- [ ] Retrait des restes d'un autre projet (« Restaurant Chez Chiro » en accueil).
+- [ ] Tableau de bord : harmonisation légère.
+
+**Terminé quand :** les pages correspondent aux maquettes et les tests passent.
+
+## Étape 7 : Recette
+
+- [ ] Parcours complet sur mobile et ordinateur.
+- [ ] Accessibilité, vitesse, référencement de base.
+- [ ] Vrais produits, prix et textes relus.
+
+**Terminé quand :** la recette est validée, sans défaut bloquant.
+
+## Étape 8 : Mise en ligne
+
+Uniquement sur accord explicite.
+
+- [ ] Sauvegarder la base et les fichiers en ligne.
+- [ ] Passer KKiaPay et les e-mails en réel.
+- [ ] Fusionner, déployer, puis contrôler une commande réelle.
+
+## Idées pour plus tard
+
+- Personnalisation des sacs avec le logo du client.
